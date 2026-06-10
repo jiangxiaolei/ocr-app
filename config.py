@@ -1,0 +1,80 @@
+FIELDS = [
+    {"key": "unit_no", "label": "评价单元编号", "group": "基础信息"},
+    {"key": "project_name", "label": "项目名称", "group": "基础信息"},
+    {"key": "patch_no", "label": "图斑编号", "group": "基础信息"},
+    {"key": "area", "label": "面积（公顷）", "group": "基础信息"},
+    {"key": "province", "label": "省", "group": "地理位置"},
+    {"key": "city", "label": "市", "group": "地理位置"},
+    {"key": "district", "label": "县/区", "group": "地理位置"},
+    {"key": "town", "label": "乡/镇/街道", "group": "地理位置"},
+    {"key": "village", "label": "村", "group": "地理位置"},
+    {"key": "longitude", "label": "经度", "group": "地理位置"},
+    {"key": "latitude", "label": "纬度", "group": "地理位置"},
+    {"key": "land_type_before", "label": "变更前土地利用类型", "group": "土地变更信息"},
+    {"key": "land_type_after", "label": "变更后土地利用现状", "group": "土地变更信息"},
+    {"key": "change_time", "label": "变更时间", "group": "土地变更信息"},
+    {"key": "plant_years", "label": "种植年限", "group": "土地变更信息"},
+    {"key": "slope", "label": "地形坡度", "group": "田间参数"},
+    {"key": "flatness", "label": "田面平整度", "group": "田间参数"},
+    {"key": "altitude", "label": "海拔", "group": "田间参数"},
+    {"key": "drainage", "label": "排水能力", "group": "田间参数"},
+    {"key": "water_source", "label": "水源保障条件", "group": "田间参数"},
+    {"key": "road_access", "label": "道路通达度", "group": "田间参数"},
+    {"key": "farmland_protection", "label": "农田防护与生态环境保护水平", "group": "田间参数"},
+    {"key": "soil_type", "label": "土壤类型", "group": "土壤信息"},
+    {"key": "terrain_position", "label": "地形部位", "group": "土壤信息"},
+    {"key": "topsoil_thickness", "label": "耕层厚度", "group": "土壤信息"},
+    {"key": "texture", "label": "质地特征", "group": "土壤信息"},
+    {"key": "intrusive_type", "label": "侵入体类型", "group": "子表信息"},
+    {"key": "intrusive_gravel_content", "label": "侵入体及砾石含量(%)", "group": "子表信息"},
+    {"key": "effective_soil_thickness", "label": "有效土层厚度(cm)", "group": "子表信息"},
+    {"key": "surveyor_signature", "label": "调查人员签名", "group": "签名信息"},
+    {"key": "unit_rep_signature", "label": "项目承担单位代表签名", "group": "签名信息"},
+    {"key": "expert_signature", "label": "现场踏勘专家签名", "group": "签名信息"},
+    {"key": "date", "label": "日期", "group": "签名信息"},
+]
+
+FIELD_KEYS = [f["key"] for f in FIELDS]
+FIELD_LABELS = [f["label"] for f in FIELDS]
+
+PROMPT_TEMPLATE = """请识别这张"补充耕地质量鉴定实地踏勘表"图片中的所有填写内容。
+
+请严格按照以下 JSON 格式返回结果，每个字段如果图片中有填写内容就提取对应文字，如果没有填写或无法识别则返回空字符串 ""：
+
+{
+  "unit_no": "评价单元编号",
+  "project_name": "项目名称",
+  "patch_no": "图斑编号",
+  "area": "面积（公顷）",
+  "province": "省",
+  "city": "市",
+  "district": "县/区",
+  "town": "乡/镇/街道",
+  "village": "村",
+  "longitude": "经度",
+  "latitude": "纬度",
+  "land_type_before": "变更前土地利用类型",
+  "land_type_after": "变更后土地利用现状",
+  "change_time": "变更时间",
+  "plant_years": "种植年限",
+  "slope": "地形坡度",
+  "flatness": "田面平整度",
+  "altitude": "海拔",
+  "drainage": "排水能力",
+  "water_source": "水源保障条件",
+  "road_access": "道路通达度",
+  "farmland_protection": "农田防护与生态环境保护水平",
+  "soil_type": "土壤类型",
+  "terrain_position": "地形部位",
+  "topsoil_thickness": "耕层厚度",
+  "texture": "质地特征",
+  "intrusive_type": "侵入体类型",
+  "intrusive_gravel_content": "侵入体及砾石含量(%)",
+  "effective_soil_thickness": "有效土层厚度(cm)",
+  "surveyor_signature": "调查人员签名",
+  "unit_rep_signature": "项目承担单位代表签名",
+  "expert_signature": "现场踏勘专家签名",
+  "date": "日期"
+}
+
+只返回 JSON，不要添加任何其他文字说明。"""
